@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#1F1616"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#FAF6EF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M900 180 A140 140 0 1 0 900 460 A110 110 0 1 1 900 180 Z" fill="#D93829" opacity="0.9"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#F07167">03 / 06 · VOLUNTEERING / MEDIA</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="74" letter-spacing="-2" fill="#FAF6EF">RED CRESCENT DAMIETTA</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#FAF6EF" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH ERC EVENT PHOTO (1200 × 800)</text>
+</svg>

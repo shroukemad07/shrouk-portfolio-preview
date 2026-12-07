@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#1A1817"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#FAF6EF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="880,170 1040,450 720,450" fill="none" stroke="#1A4BFF" stroke-width="3"/>
+  <circle cx="880" cy="350" r="36" fill="#FAF6EF" opacity="0.85"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#FAF6EF" opacity="0.7">04 / 06 · MEDIA LEAD</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="92" letter-spacing="-3" fill="#FAF6EF">CEO VORTEX</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#FAF6EF" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH CEO VORTEX MEDIA (1200 × 800)</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#101828"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#FAF6EF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="880" cy="360" r="140" fill="none" stroke="#1A4BFF" stroke-width="3"/>
+  <path d="M770 360 C820 270, 940 450, 990 360" fill="none" stroke="#FAF6EF" stroke-width="3" stroke-opacity="0.7"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#6B9BFF">02 / 06 · AI / HEALTH</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="92" letter-spacing="-3" fill="#FAF6EF">SICKLEGUIDE</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#FAF6EF" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH SICKLEGUIDE PREVIEW (1200 × 800)</text>
+</svg>

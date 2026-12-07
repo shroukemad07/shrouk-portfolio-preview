@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#141414"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#FAF6EF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="920" cy="240" r="180" fill="#FF5A1F" fill-opacity="0.9"/>
+  <rect x="96" y="180" width="520" height="340" rx="16" fill="none" stroke="#FAF6EF" stroke-opacity="0.3" stroke-width="2"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#FF5A1F">01 / 06 · STARTUP / BUSINESS &amp; DESIGN</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="96" letter-spacing="-3" fill="#FAF6EF">ENGAZNY</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#FAF6EF" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH ENGAZNY MOCKUP (1200 × 800)</text>
+</svg>

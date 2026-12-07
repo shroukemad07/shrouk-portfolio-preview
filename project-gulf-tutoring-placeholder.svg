@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#E6DFD1"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#111111" stroke-opacity="0.2" stroke-width="1.5"/>
+  <rect x="740" y="180" width="320" height="220" rx="10" fill="none" stroke="#1A4BFF" stroke-width="2.5"/>
+  <line x1="770" y1="240" x2="1020" y2="240" stroke="#111111" stroke-width="2" stroke-opacity="0.35"/>
+  <line x1="770" y1="285" x2="960" y2="285" stroke="#111111" stroke-width="2" stroke-opacity="0.35"/>
+  <line x1="770" y1="330" x2="990" y2="330" stroke="#111111" stroke-width="2" stroke-opacity="0.35"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#1A4BFF">05 / 06 · TUTORING / IGCSE</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="88" letter-spacing="-3" fill="#111111">GULF TUTORING</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#111111" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH ICT &amp; EVM LESSON VISUAL (1200 × 800)</text>
+</svg>

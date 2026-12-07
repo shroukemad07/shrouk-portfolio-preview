@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#12171D"/>
+  <rect x="32" y="32" width="1136" height="736" fill="none" stroke="#FAF6EF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="800" y1="180" x2="760" y2="360" stroke="#1A4BFF" stroke-width="3"/>
+  <line x1="860" y1="160" x2="820" y2="340" stroke="#1A4BFF" stroke-width="3"/>
+  <line x1="920" y1="200" x2="880" y2="380" stroke="#FAF6EF" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="980" y1="170" x2="940" y2="350" stroke="#1A4BFF" stroke-width="3"/>
+  <text x="96" y="110" font-family="monospace" font-size="18" letter-spacing="4" fill="#6B9BFF">06 / 06 · HACKATHON</text>
+  <text x="96" y="640" font-family="sans-serif" font-weight="900" font-size="92" letter-spacing="-3" fill="#FAF6EF">RAIN PROJECT</text>
+  <text x="96" y="700" font-family="monospace" font-size="16" letter-spacing="2" fill="#FAF6EF" opacity="0.6">PLACEHOLDER IMAGE · REPLACE WITH RAIN PROJECT VISUAL (1200 × 800)</text>
+</svg>

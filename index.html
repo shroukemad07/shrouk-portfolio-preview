@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrouk Emad Hamdy — Biotechnology Student, Founder, Tutor &amp; Media Lead</title>
+  <meta name="description" content="Science, AI and business — built carefully, made to be useful. Biotechnology, AI, tutoring, media and volunteering." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" data-bg="navy">
+
+  <!-- 00 · 3D Vortex Tunnel Intro Portal -->
+  <div class="vortex-portal" id="vortex-intro" role="dialog" aria-label="Portfolio entrance portal">
+    <canvas id="vortex-canvas" class="vortex-canvas-mount" aria-hidden="true"></canvas>
+    <div class="vortex-overlay-content">
+      <p class="vortex-kicker">00 · ENTER THE UNIVERSE OF</p>
+      <h1 class="vortex-title">
+        <span>SHROUK</span>
+        <span class="vortex-title-copper">EMAD HAMDY</span>
+      </h1>
+      <div class="vortex-hairline" aria-hidden="true"></div>
+      <p class="vortex-subtitle">Biotechnology · AI · Tutoring · Media · Volunteering</p>
+      <p class="vortex-arabic" dir="rtl" lang="ar">ادخل عالم شروق — تكنولوجيا حيوية، ذكاء اصطناعي، تدريس، ميديا، وتطوع</p>
+      <button type="button" class="vortex-enter-btn" id="vortex-enter-btn">
+        <span>Enter the Journey</span>
+        <span class="vortex-btn-arrow" aria-hidden="true">↓</span>
+      </button>
+      <p class="vortex-hint">Scroll or click to dive into the portfolio</p>
+    </div>
+  </div>
+
+  <!-- Soft Ambient Background Orbs (Eye-friendly depth) -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Expanding Copper-Gold Portal Circle (07 -> 08 Product transition) -->
+  <div class="orange-portal" id="orange-portal" aria-hidden="true"></div>
+
+  <!-- Traveling Accent Line & Parachuting Stick Figure HUD -->
+  <div class="line-hud" aria-hidden="true">
+    <svg id="blue-line-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path id="blue-line-trail" d="" fill="none" />
+      <path id="blue-line-active" d="" fill="none" />
+    </svg>
+    <div id="blue-dot" class="blue-dot"></div>
+    <div id="stick-figure" class="stick-figure" data-mode="hidden">
+      <svg viewBox="0 0 48 64" width="38" height="50">
+        <g class="sf-parachute">
+          <path d="M5 18 C5 3, 43 3, 43 18 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="8" y1="18" x2="24" y2="32" stroke="var(--ink-primary)" stroke-width="1.2" />
+          <line x1="24" y1="18" x2="24" y2="32" stroke="var(--ink-primary)" stroke-width="1.2" />
+          <line x1="40" y1="18" x2="24" y2="32" stroke="var(--ink-primary)" stroke-width="1.2" />
+        </g>
+        <g class="sf-body">
+          <circle cx="24" cy="25" r="4.2" fill="var(--ink-primary)" />
+          <line x1="24" y1="29" x2="24" y2="43" stroke="var(--ink-primary)" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="24" y1="33" x2="15" y2="39" stroke="var(--ink-primary)" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="24" y1="33" x2="33" y2="39" stroke="var(--ink-primary)" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="24" y1="43" x2="18" y2="56" stroke="var(--ink-primary)" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="24" y1="43" x2="30" y2="56" stroke="var(--ink-primary)" stroke-width="2.4" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Fixed Header -->
+  <header class="site-header" id="site-header">
+    <a href="#home" class="brand-link" data-jump="home" aria-label="Back to start">
+      SHROUK EMAD HAMDY
+    </a>
+    <div class="header-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Light and Dark mode">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+        <span class="theme-label" id="theme-label">LIGHT</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-overlay" aria-label="Toggle navigation menu">
+        <span class="menu-label">MENU</span>
+        <span class="hamburger" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Menu Overlay -->
+  <nav class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <div class="menu-inner">
+      <ul class="menu-links">
+        <li><a href="#about" data-jump="about" class="menu-link"><span class="menu-num">01</span><span class="menu-text">ABOUT</span><span class="menu-text-ar" lang="ar">نبذة</span></a></li>
+        <li><a href="#journey" data-jump="journey" class="menu-link"><span class="menu-num">02</span><span class="menu-text">JOURNEY</span><span class="menu-text-ar" lang="ar">الرحلة</span></a></li>
+        <li><a href="#what-i-do" data-jump="what-i-do" class="menu-link"><span class="menu-num">03</span><span class="menu-text">WHAT I DO</span><span class="menu-text-ar" lang="ar">شغلي</span></a></li>
+        <li><a href="#work" data-jump="work" class="menu-link"><span class="menu-num">04</span><span class="menu-text">WORK</span><span class="menu-text-ar" lang="ar">أعمالي</span></a></li>
+        <li><a href="#engazny" data-jump="engazny" class="menu-link"><span class="menu-num">05</span><span class="menu-text">ENGAZNY</span><span class="menu-text-ar" lang="ar">إنجزني</span></a></li>
+        <li><a href="#contact" data-jump="contact" class="menu-link"><span class="menu-num">06</span><span class="menu-text">CONTACT</span><span class="menu-text-ar" lang="ar">تواصل</span></a></li>
+      </ul>
+      <div class="menu-footer">
+        <div class="menu-meta">
+          <span class="mono-label">OLD DAMIETTA, EGYPT</span>
+          <span class="mono-label">FACULTY OF SCIENCE · DAMIETTA UNIVERSITY</span>
+        </div>
+        <div class="menu-socials">
+          <a href="mailto:shroukemadhamdi07@gmail.com" class="menu-social-link">shroukemadhamdi07@gmail.com</a>
+          <a href="https://www.linkedin.com/in/shrouk-emad-386458422/" target="_blank" rel="noopener noreferrer" class="menu-social-link">LinkedIn ↗</a>
+          <span class="menu-social-link is-placeholder">Instagram (Placeholder)</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Right-Edge Progress Rail (01 - 09) -->
+  <aside class="progress-rail" id="progress-rail" aria-label="Section progress">
+    <div class="rail-active-label" id="rail-active-label">
+      <span class="rail-active-num">01</span>
+      <span class="rail-active-name">HOME</span>
+    </div>
+    <div class="rail-track">
+      <div class="rail-dot" id="rail-dot"></div>
+    </div>
+    <ul class="rail-ticks">
+      <li><a href="#home" data-jump="home" data-sec="01" class="rail-tick is-active">01</a></li>
+      <li><a href="#about" data-jump="about" data-sec="02" class="rail-tick">02</a></li>
+      <li><a href="#numbers" data-jump="numbers" data-sec="03" class="rail-tick">03</a></li>
+      <li><a href="#journey" data-jump="journey" data-sec="04" class="rail-tick">04</a></li>
+      <li><a href="#what-i-do" data-jump="what-i-do" data-sec="05" class="rail-tick">05</a></li>
+      <li><a href="#work" data-jump="work" data-sec="06" class="rail-tick">06</a></li>
+      <li><a href="#spacer" data-jump="spacer" data-sec="07" class="rail-tick">07</a></li>
+      <li><a href="#engazny" data-jump="engazny" data-sec="08" class="rail-tick">08</a></li>
+      <li><a href="#contact" data-jump="contact" data-sec="09" class="rail-tick">09</a></li>
+    </ul>
+  </aside>
+
+  <!-- Virtual Scroll Runway -->
+  <div id="scroll-runway" class="scroll-runway"></div>
+
+  <!-- Fixed 3D Z-Axis Viewport Stage -->
+  <main id="z-stage" class="z-stage">
+
+    <!-- 01 HOME -->
+    <section class="z-scene" data-id="home" data-num="01" data-label="HOME" data-bg="navy">
+      <div class="scene-inner hero-scene">
+        <!-- Subtle Orbital Biotech + Astronomy Graphic -->
+        <svg class="hero-orbit-graphic" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="230" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 10" />
+          <ellipse cx="300" cy="300" rx="260" ry="95" transform="rotate(-18 300 300)" fill="none" stroke="currentColor" stroke-width="1" />
+          <circle cx="515" cy="232" r="5" fill="var(--accent)" />
+          <circle cx="95" cy="368" r="3.5" fill="currentColor" />
+        </svg>
+
+        <div class="hero-top-spacer"></div>
+        <div class="hero-center">
+          <span class="mono-label hero-kicker">BIOTECHNOLOGY · AI · TUTORING · MEDIA</span>
+          <h1 class="hero-name" data-assemble>SHROUK EMAD HAMDY</h1>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="mono-label hero-meta">STUDENT · SINCE 2024 · OLD DAMIETTA, EGYPT</p>
+            <p class="hero-tagline">
+              Science, AI and business — built carefully, made to be useful.<br>
+              Biotechnology student, founder, tutor and media lead.<br>
+              Working where science meets real people.
+            </p>
+          </div>
+          <button type="button" class="scroll-explore-btn" data-jump="about">
+            <span>SCROLL TO EXPLORE</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01a HOME · ARABIC -->
+    <section class="z-scene" data-id="hero-ar" data-num="01" data-label="HOME" data-bg="navy">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">شروق عماد حمدي</h2>
+          <p class="arabic-lines">
+            تكنولوجيا حيوية · ذكاء اصطناعي · تدريس · ميديا.<br>
+            طالبة من 2024 · دمياط القديمة، مصر.<br>
+            علم وذكاء اصطناعي وبيزنس.<br>
+            طالبة تكنولوجيا حيوية، ومؤسِّسة، ومدرِّسة، وقائدة ميديا.<br>
+            بشتغل في المكان اللي بيتقابل فيه العلم والناس.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ABOUT -->
+    <section class="z-scene" data-id="about" data-num="02" data-label="ABOUT" data-bg="navy">
+      <div class="scene-inner about-scene">
+        <div class="about-grid">
+          <div class="about-portrait-col">
+            <img src="shrouk-portrait.jpg" alt="Portrait of Shrouk Emad Hamdy" class="about-portrait" width="800" height="1000" />
+          </div>
+          <div class="about-text-col">
+            <span class="mono-label accent-label">INDEPENDENT STUDENT &amp; FOUNDER</span>
+            <h2 class="about-heading" data-assemble>BIOTECHNOLOGY, AI &amp; MEDIA</h2>
+            <p class="about-body">
+              I'm Shrouk, a Biotechnology student at Damietta University.<br>
+              I'm the founder of Engazny, a platform for home maintenance you can trust.<br>
+              I've tutored privately for three years.<br>
+              I teach IGCSE students online.<br>
+              I'm Head of Media for CEO Vortex.<br>
+              I volunteer with the Egyptian Red Crescent in Damietta.<br>
+              I also volunteer with the Egyptian Astronomical Society, making astronomy simple for everyone.<br>
+              For three years I've written and designed content with YLY and the Red Crescent.<br>
+              I trained in scientific research at URI, and I'm certified in app development, product management, digital marketing, and training.<br>
+              I speak English at B2 level.
+            </p>
+            <p class="about-body">
+              I like work that's thoughtful and built to last.<br>
+              Small details matter, even when nobody notices them.<br>
+              AI is part of how I work.<br>
+              It helps me research, iterate and learn faster.
+            </p>
+            <p class="about-body">
+              Good work is simple.<br>
+              The best ideas can come from anywhere.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02a ARABIC TRANSLATION -->
+    <section class="z-scene" data-id="arabic" data-num="02" data-label="ABOUT" data-bg="navy">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">نبذة</h2>
+          <p class="arabic-lines">
+            أنا شروق، طالبة تكنولوجيا حيوية في جامعة دمياط.<br>
+            ومؤسِّسة إنجزني، منصة بتوصل العملاء بفنيي صيانة موثوقين.<br>
+            بدرّس خاص من 3 سنين، ودلوقتي بدرّس IGCSE أونلاين.<br>
+            بقود الميديا في CEO Vortex، ومتطوعة في الهلال الأحمر المصري بدمياط.<br>
+            ومتطوعة في الجمعية المصرية لعلوم الفلك، وبكتب وبصمم محتوى مع YLY والهلال الأحمر من 3 سنين.<br>
+            ومستوايا في الإنجليزي B2.
+            بحب الشغل المتقن اللي يعيش، والتفاصيل الصغيرة اللي بتفرق حتى لو محدش لاحظها.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02b INTERSTITIAL STATEMENT -->
+    <section class="z-scene" data-id="interstitial" data-num="02" data-label="ABOUT" data-bg="navy">
+      <div class="scene-inner center-scene">
+        <p class="interstitial-statement" data-assemble>
+          I HAVE ALWAYS BELIEVED GOOD WORK IS SIMPLE, AND THE BEST IDEAS CAN COME FROM ANYWHERE.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02c INTERSTITIAL · ARABIC -->
+    <section class="z-scene" data-id="interstitial-ar" data-num="02" data-label="ABOUT" data-bg="navy">
+      <div class="scene-inner center-scene">
+        <p class="interstitial-statement" dir="rtl" lang="ar">
+          طول عمري مؤمنة إن الشغل الكويس بسيط، وإن أحسن الأفكار ممكن تيجي من أي مكان.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 BY THE NUMBERS -->
+    <section class="z-scene" data-id="numbers" data-num="03" data-label="BY THE NUMBERS" data-bg="dark">
+      <div class="scene-inner numbers-scene">
+        <div class="numbers-scattered">
+          <div class="num-block nb-1">
+            <span class="mono-label num-tag">STUDYING BIOTECHNOLOGY SINCE</span>
+            <div class="num-big" data-count-to="2025" data-suffix="">2025</div>
+          </div>
+          <div class="num-block nb-2">
+            <span class="mono-label num-tag">YEARS TUTORING</span>
+            <div class="num-big" data-count-to="3" data-suffix="+">3+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03a BY THE NUMBERS · ARABIC -->
+    <section class="z-scene" data-id="numbers-ar" data-num="03" data-label="BY THE NUMBERS" data-bg="dark">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">بالأرقام</h2>
+          <p class="arabic-lines">
+            بدرس تكنولوجيا حيوية من 2025.<br>
+            بدرّس خاص من 3 سنين وأكتر.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04a JOURNEY TITLE -->
+    <section class="z-scene" data-id="journey" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner center-scene">
+        <h2 class="mega-title" data-assemble>THE JOURNE<span class="outline-chars">Y</span></h2>
+        <span class="mono-label sub-tag">SO FAR · 2021 — 2026</span>
+      </div>
+    </section>
+
+    <!-- 04b JOURNEY BY YEAR — one scene per year -->
+    <!-- YEAR: 2021 -->
+    <section class="z-scene" data-id="y2021" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner milestone-scene">
+        <div class="milestone-year">2021</div>
+        <div class="milestone-copy year-card">
+          <div class="year-items">
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">TOP STUDENTS</span>
+              <p class="year-item-text">Honoured among the top students for academic excellence.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">تم تكريمي ضمن أوائل الطلبة للتفوق الدراسي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YEAR: 2022 -->
+    <section class="z-scene" data-id="y2022" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner milestone-scene is-flipped">
+        <div class="milestone-copy year-card">
+          <div class="year-items">
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">STUDENT UNION</span>
+              <p class="year-item-text">Head of the school student union — and the school's Ideal Student.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">رئيسة اتحاد طلاب المدرسة والطالبة المثالية.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">CLIMATE</span>
+              <p class="year-item-text">Took part in climate initiatives, including the Damietta Climathon 2022.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">شاركت في مبادرات مناخية، منها كلايماثون دمياط 2022.</p>
+            </div>
+          </div>
+        </div>
+        <div class="milestone-year">2022</div>
+      </div>
+    </section>
+
+    <!-- YEAR: 2023 -->
+    <section class="z-scene" data-id="y2023" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner milestone-scene">
+        <div class="milestone-year">2023</div>
+        <div class="milestone-copy year-card">
+          <div class="year-items">
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">START</span>
+              <p class="year-item-text">Started private tutoring — first programming for kids.<br>Trained 180+ students in science and programming.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">بدأت التدريس الخاص، برمجة للأطفال الأول.<br>درّبت أكثر من 180 طالب وطالبة في العلوم والبرمجة.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">LIBRARY STARS</span>
+              <p class="year-item-text">10th place nationally in the Library Stars reading competition, 2022–2023.<br>Gold medal in the Arab Reading Challenge; 4 national qualifications in the National Reading Project.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">المركز العاشر جمهورياً في مسابقة نجوم المكتبة للقراءة، 2022–2023.<br>الميدالية الذهبية في تحدي القراءة العربي، و4 تأهلات جمهورية في المشروع الوطني للقراءة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YEAR: 2025 -->
+    <section class="z-scene" data-id="y2025" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner milestone-scene is-flipped">
+        <div class="milestone-copy year-card">
+          <div class="year-items">
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">UNIVERSITY</span>
+              <p class="year-item-text">Started Biotechnology at Faculty of Science, Damietta University.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">بدأت التكنولوجيا الحيوية في كلية العلوم، جامعة دمياط.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">MAWHEBTY</span>
+              <p class="year-item-text">First place nationally in the Mawhebty competition, 2025.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">المركز الأول جمهورياً في مسابقة موهبتي، 2025.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">MIN AJL MISR</span>
+              <p class="year-item-text">Head of the Research and Development committee, Min Ajl Misr family.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">مسؤولة لجنة البحث والتطوير في أسرة من أجل مصر.</p>
+            </div>
+          </div>
+        </div>
+        <div class="milestone-year">2025</div>
+      </div>
+    </section>
+
+    <!-- YEAR: 2026 -->
+    <section class="z-scene" data-id="y2026" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner milestone-scene">
+        <div class="milestone-year">2026</div>
+        <div class="milestone-copy year-card">
+          <div class="year-items">
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">HACKATHON · SICKLEGUIDE</span>
+              <p class="year-item-text">Built SickleGuide with a team in my first AI hackathon.<br>SickleGuide is an AI guide for sickle cell anemia.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">بنيت SickleGuide مع فريق، في أول هاكاثون ذكاء اصطناعي.<br>SickleGuide دليل ذكاء اصطناعي لأنيميا الخلايا المنجلية.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">ENGAZNY</span>
+              <p class="year-item-text">Founded Engazny and joined the Creativa incubation track.<br>Home services meet recycling: a 7-screen prototype that classifies waste and tracks environmental impact.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">أسست إنجزني، وانضممت لحاضنة Creativa.<br>الصيانة المنزلية مع إعادة التدوير: نموذج أولي من 7 شاشات يصنف المخلفات ويحسب الأثر البيئي.</p>
+              <a class="proof-link" href="proofs/ideation-bootcamp-certificate.pdf" target="_blank" rel="noopener noreferrer">CERTIFICATE · شهادة →</a>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">RED CRESCENT</span>
+              <p class="year-item-text">Volunteered with the Egyptian Red Crescent in Damietta.<br>Including the Safety and Security during Emergencies training, November 2026.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">تطوعت مع الهلال الأحمر المصري في دمياط.<br>منها تدريب الأمن والسلامة أثناء الطوارئ، نوفمبر 2026.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">MCKINSEY</span>
+              <p class="year-item-text">Joined McKinsey Forward, finishing December 2026.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">انضممت لـ McKinsey Forward، وبخلصها في ديسمبر 2026.</p>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">DEDI INNOVATES</span>
+              <p class="year-item-text">Accepted into the DEDI Innovates Challenge, 2026.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">قُبلت في تحدي DEDI Innovates، 2026.</p>
+              <a class="proof-link" href="proofs/dedi-acceptance-email.png" target="_blank" rel="noopener noreferrer">CERTIFICATE · شهادة →</a>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">SOLE 2026</span>
+              <p class="year-item-text">Presented a scientific talk on genes and gene therapy at the SOLE 2026 Biotechnology summit.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">قدمت عرضاً علمياً عن الجينات والعلاج الجيني في قمة SOLE 2026 للتكنولوجيا الحيوية.</p>
+              <a class="proof-link" href="proofs/sole-certificate.pdf" target="_blank" rel="noopener noreferrer">CERTIFICATE · شهادة →</a>
+            </div>
+            <div class="year-item">
+              <span class="mono-label accent-label year-item-label">FACULTY UNION</span>
+              <p class="year-item-text">Member of the Faculty of Science student union, Damietta University.</p>
+              <p class="year-item-text-ar" dir="rtl" lang="ar">عضو اتحاد طلاب كلية العلوم، جامعة دمياط.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04h BEYOND STUDY -->
+    <section class="z-scene" data-id="beyond" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner center-scene">
+        <span class="mono-label sub-tag">BEYOND STUDY · AWAY FROM THE SCREEN</span>
+        <div class="beyond-stack">
+          <div class="beyond-line is-solid">SPACE LOVER</div>
+          <div class="beyond-line is-solid">READER</div>
+          <div class="beyond-line is-solid">MUSIC LOVER</div>
+          <div class="beyond-line is-outline">VOLUNTEER</div>
+          <div class="beyond-line is-outline">POET</div>
+        </div>
+        <p class="mono-label beyond-foot">ASTRONOMY, ALWAYS · AMIR EID · CAIROKEE · MASSAR EGBARI · RED CRESCENT DAMIETTA</p>
+      </div>
+    </section>
+
+    <!-- 04i JOURNEY · ARABIC -->
+    <section class="z-scene" data-id="journey-ar" data-num="04" data-label="JOURNEY" data-bg="navy">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">الرحلة</h2>
+          <p class="arabic-lines">
+            من 2021 لحد 2026.<br>
+            2021: تكريم أوائل الطلبة للتفوق الدراسي.<br>
+            2022: رئيسة اتحاد طلاب المدرسة والطالبة المثالية.<br>
+            2022: شاركت في مبادرات مناخية، منها كلايماثون دمياط 2022.<br>
+            2023: بدأت التدريس الخاص، برمجة للأطفال الأول، ودرّبت أكثر من 180 طالب وطالبة.<br>
+            2023: المركز العاشر جمهورياً في مسابقة نجوم المكتبة، والميدالية الذهبية في تحدي القراءة العربي، و4 تأهلات جمهورية في المشروع الوطني للقراءة.<br>
+            2025: بدأت التكنولوجيا الحيوية في كلية العلوم، جامعة دمياط.<br>
+            2025: المركز الأول جمهورياً في مسابقة موهبتي.<br>
+            2025: مسؤولة لجنة البحث والتطوير في أسرة من أجل مصر.<br>
+            2026: بنيت SickleGuide مع فريق، في أول هاكاثون ذكاء اصطناعي.<br>
+            2026: أسست إنجزني، وانضممت لحاضنة Creativa.<br>
+            2026: تطوعت في الهلال الأحمر المصري بدمياط، وتدريب الأمن والسلامة أثناء الطوارئ.<br>
+            2026: انضممت لـ McKinsey Forward.<br>
+            2026: قُبلت في تحدي DEDI Innovates.<br>
+            2026: قدمت عرضاً علمياً عن الجينات والعلاج الجيني في قمة SOLE 2026.<br>
+            2026: عضو اتحاد طلاب كلية العلوم، جامعة دمياط.<br>
+            بعيد عن الدراسة: بحب الفضاء والقراءة والموسيقى والتطوع والشعر.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 WHAT I DO (STARFIELD) -->
+    <section class="z-scene" data-id="what-i-do" data-num="05" data-label="WHAT I DO" data-bg="dark">
+      <div class="starfield-canvas" id="starfield-canvas" aria-hidden="true"></div>
+      <div class="scene-inner starfield-scene">
+        <h2 class="starfield-title" data-assemble>WHAT I DO</h2>
+        <div class="services-scattered">
+          <div class="srv srv-1 is-solid">BIOTECHNOLOGY RESEARCH</div>
+          <div class="srv srv-2 is-outline">AI &amp; BIOINFORMATICS</div>
+          <div class="srv srv-3 is-solid">PRIVATE TUTORING</div>
+          <div class="srv srv-4 is-outline">MEDIA &amp; DESIGN</div>
+          <div class="srv srv-5 is-solid">ENTREPRENEURSHIP</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05a WHAT I DO · ARABIC -->
+    <section class="z-scene" data-id="what-i-do-ar" data-num="05" data-label="WHAT I DO" data-bg="dark">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">بعرف أعمل إيه</h2>
+          <p class="arabic-lines">
+            أبحاث التكنولوجيا الحيوية.<br>
+            ذكاء اصطناعي ومعلوماتية حيوية.<br>
+            تدريس خاص.<br>
+            ميديا وتصميم.<br>
+            ريادة أعمال.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06a SELECTED WORK TITLE -->
+    <section class="z-scene" data-id="work" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner center-scene">
+        <h2 class="mega-title" data-assemble>SELECTED WORK</h2>
+        <span class="mono-label sub-tag">SEVEN PROJECTS · MORE SOON</span>
+      </div>
+    </section>
+
+    <!-- 06b PROJECT 1: ENGAZNY -->
+    <section class="z-scene" data-id="w1" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-left">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-engazny-live.jpg" alt="Shrouk presenting Engazny at Creativa" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">01 / 07</span>
+          <h3 class="work-name">ENGAZNY</h3>
+          <p class="work-cat">Startup / Business and AI</p>
+          <p class="work-desc">A digital platform for home maintenance and repair.<br>Photograph the fault, get a price, book a trusted technician.<br>Pay securely, then rate the work.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">منصة رقمية لصيانة المنازل وإصلاحها. صور العطل، اعرف السعر، واحجز فني موثوق.</p>
+          <button type="button" class="view-project-btn" data-project="ENGAZNY" data-cat="Startup / Business and AI" data-desc="A digital platform for home maintenance and repair. Photograph the fault, get a price, book a trusted technician. Founded and incubated in the Creativa track. It links home services with recycling through a 7-screen prototype that classifies waste and tracks environmental impact." data-desc-ar="منصة رقمية لصيانة المنازل وإصلاحها. صور العطل، اعرف السعر، واحجز فني موثوق. أسستها وانضممت لحاضنة Creativa. بيربط الصيانة بإعادة التدوير بنموذج أولي من 7 شاشات يصنف المخلفات ويحسب الأثر البيئي.">VIEW PROJECT →</button>
+          <a class="work-link" href="https://shroukemad07.github.io/engazny-website/" target="_blank" rel="noopener noreferrer">VISIT ENGAZNY →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06c PROJECT 2: SICKLEGUIDE -->
+    <section class="z-scene" data-id="w2" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-right">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-sickleguide.jpg" alt="SickleGuide knowledge graph — real screenshot from the project" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">02 / 07</span>
+          <h3 class="work-name">SICKLEGUIDE</h3>
+          <p class="work-cat">AI / Health</p>
+          <p class="work-desc">An AI guide for sickle cell anemia.<br>Built with a team in my first AI hackathon.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">دليل ذكاء اصطناعي لأنيميا الخلايا المنجلية. بنيته مع فريق في أول هاكاثون ذكاء اصطناعي.</p>
+          <button type="button" class="view-project-btn" data-project="SICKLEGUIDE" data-cat="AI / Health" data-desc="An AI guide for sickle cell anemia. Built with a team in my first AI hackathon." data-desc-ar="دليل ذكاء اصطناعي لأنيميا الخلايا المنجلية. بنيته مع فريق في أول هاكاثون ذكاء اصطناعي.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06d PROJECT 3: RED CRESCENT DAMIETTA -->
+    <section class="z-scene" data-id="w3" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-left">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-red-crescent.jpg" alt="Egyptian Red Crescent volunteers handing out aid boxes — official photo from the Egyptian Red Crescent" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">03 / 07</span>
+          <h3 class="work-name">RED CRESCENT DAMIETTA</h3>
+          <p class="work-cat">Volunteering / Media</p>
+          <p class="work-desc">Volunteering and page posts for the Damietta branch.<br>Including the Safety and Security during Emergencies training.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">تطوع وتغطية إعلامية مع الهلال الأحمر المصري بدمياط، وتدريب الأمن والسلامة أثناء الطوارئ، نوفمبر 2026.</p>
+          <button type="button" class="view-project-btn" data-project="RED CRESCENT DAMIETTA" data-cat="Volunteering / Media" data-desc="Volunteering and media coverage with the Egyptian Red Crescent Damietta branch, including the Safety and Security during Emergencies training, November 2026." data-desc-ar="تطوع وتغطية إعلامية مع الهلال الأحمر المصري بدمياط، وتدريب الأمن والسلامة أثناء الطوارئ، نوفمبر 2026.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06e PROJECT 4: CEO VORTEX -->
+    <section class="z-scene" data-id="w4" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-right">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-ceo-vortex.jpg" alt="CEO Vortex Media Lead visual" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">04 / 07</span>
+          <h3 class="work-name">CEO VORTEX</h3>
+          <p class="work-cat">Media Lead</p>
+          <p class="work-desc">I lead media for the page.<br>Content, design and publishing.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">بقود الميديا للصفحة: محتوى وتصميم ونشر.</p>
+          <button type="button" class="view-project-btn" data-project="CEO VORTEX" data-cat="Media Lead" data-desc="I lead media for the page. Content, design and publishing." data-desc-ar="بقود الميديا للصفحة: محتوى وتصميم ونشر.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06f PROJECT 5: GULF TUTORING -->
+    <section class="z-scene" data-id="w5" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-left">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-gulf-tutoring.jpg" alt="Gulf Tutoring IGCSE online lessons visual" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">05 / 07</span>
+          <h3 class="work-name">GULF TUTORING</h3>
+          <p class="work-cat">Tutoring / IGCSE</p>
+          <p class="work-desc">Online lessons for IGCSE students across the Gulf.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">دروس أونلاين لطلبة IGCSE.</p>
+          <button type="button" class="view-project-btn" data-project="GULF TUTORING" data-cat="Tutoring / IGCSE" data-desc="Online lessons for IGCSE students across the Gulf." data-desc-ar="دروس أونلاين لطلبة IGCSE.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06g PROJECT 6: RAIN PROJECT -->
+    <section class="z-scene" data-id="w6" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-right">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-rain.jpg" alt="Rain Project hackathon visual" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">06 / 07</span>
+          <h3 class="work-name">RAIN PROJECT</h3>
+          <p class="work-cat">Hackathon</p>
+          <p class="work-desc">A hackathon project on rain.<br>Evaluation in December 2026.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">مشروع هاكاثون عن المطر. التقييم في ديسمبر 2026.</p>
+          <button type="button" class="view-project-btn" data-project="RAIN PROJECT" data-cat="Hackathon" data-desc="A hackathon project on rain. Evaluation in December 2026." data-desc-ar="مشروع هاكاثون عن المطر. التقييم في ديسمبر 2026.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 7: EL-ABAKERA -->
+    <section class="z-scene" data-id="w7" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner work-scene is-left">
+        <div class="work-card-z">
+          <div class="work-img-wrap tilt-card">
+            <img src="project-abakera.jpg" alt="Shrouk on the El-Abakera TV quiz show" width="1200" height="800" />
+          </div>
+          <span class="mono-label work-count">07 / 07</span>
+          <h3 class="work-name">EL-ABAKERA</h3>
+          <p class="work-cat">TV Quiz Show</p>
+          <p class="work-desc">Represented my school team, then my university team,<br>on the El-Abakera TV quiz show.</p>
+          <p class="work-desc-ar" dir="rtl" lang="ar">مثّلت فريق المدرسة ثم فريق الجامعة في برنامج العباقرة.</p>
+          <button type="button" class="view-project-btn" data-project="EL-ABAKERA" data-cat="TV Quiz Show" data-desc="Represented my school team, then my university team, on the El-Abakera TV quiz show." data-desc-ar="مثّلت فريق المدرسة ثم فريق الجامعة في برنامج العباقرة.">VIEW PROJECT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06h SELECTED WORK · ARABIC -->
+    <section class="z-scene" data-id="work-ar" data-num="06" data-label="WORK" data-bg="navy">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">أعمال مختارة</h2>
+          <p class="arabic-lines">
+            7 مشاريع، ولسه في أكتر.<br>
+            إنجزني: منصة رقمية لصيانة المنازل.<br>
+            SickleGuide: دليل ذكاء اصطناعي لأنيميا الخلايا المنجلية.<br>
+            الهلال الأحمر بدمياط: تطوع وتغطية إعلامية.<br>
+            CEO Vortex: بقود الميديا للصفحة.<br>
+            التدريس: دروس أونلاين لطلبة IGCSE.<br>
+            مشروع المطر: مشروع هاكاثون عن المطر.<br>
+            العباقرة: مثّلت فريق المدرسة ثم فريق الجامعة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 BLANK SPACER (PORTAL GROWS HERE) -->
+    <section class="z-scene" data-id="spacer" data-num="07" data-label="ENGAZNY" data-bg="navy">
+      <div class="scene-inner center-scene"></div>
+    </section>
+
+    <!-- 08 PRODUCT: ENGAZNY -->
+    <section class="z-scene" data-id="engazny" data-num="08" data-label="ENGAZNY" data-bg="orange">
+      <div class="scene-inner product-scene">
+        <div class="product-card-layout">
+          <div class="product-left">
+            <div class="product-brand-row">
+              <span class="pill-badge">MY PRODUCT</span>
+              <span class="product-brand-name">Engazny</span>
+            </div>
+            <h2 class="product-heading" data-assemble>Home maintenance, one tap away.</h2>
+            <p class="product-subtext">
+              Engazny is a digital platform for home maintenance and repair.<br>
+              Photograph the fault, get a price, book a trusted technician.<br>
+              Plumbing, electricity, carpentry, cooling, painting and cleaning.<br>
+              It encourages repair instead of replacement.<br>
+              Pilot launching in New Damietta, 2027.
+            </p>
+            <a href="https://shroukemad07.github.io/engazny-website/" target="_blank" rel="noopener noreferrer" class="black-pill-btn">VISIT ENGAZNY →</a>
+          </div>
+          <div class="product-right">
+            <div class="product-preview-box">
+              <img src="project-engazny.jpg" alt="Engazny platform preview" width="1200" height="800" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08a PRODUCT · ARABIC -->
+    <section class="z-scene" data-id="engazny-ar" data-num="08" data-label="ENGAZNY" data-bg="orange">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">إنجزني</h2>
+          <p class="arabic-lines">
+            صيانة المنازل بضغطة واحدة.<br>
+            إنجزني منصة رقمية لصيانة المنازل وإصلاحها.<br>
+            صور العطل، اعرف السعر، واحجز فني موثوق.<br>
+            سباكة وكهربا ونجارة وتكييف ودهان وتنضيف.<br>
+            بتشجع الإصلاح بدل الاستبدال.<br>
+            الإطلاق التجريبي في دمياط الجديدة، 2027.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 CONTACT -->
+    <section class="z-scene" data-id="contact" data-num="09" data-label="CONTACT" data-bg="navy">
+      <div class="scene-inner center-scene contact-scene">
+        <h2 class="contact-heading" data-assemble>
+          LET'S MAKE SOMETHIN<span class="landing-g" id="landing-g">G</span>
+        </h2>
+
+        <div class="contact-email-row">
+          <span class="email-text">shroukemadhamdi07@gmail.com</span>
+          <button type="button" class="copy-pill-btn" id="copy-email-btn" data-email="shroukemadhamdi07@gmail.com">COPY EMAIL</button>
+        </div>
+
+        <div class="contact-footer-links">
+          <a href="https://www.linkedin.com/in/shrouk-emad-386458422/" target="_blank" rel="noopener noreferrer" class="footer-link">LINKEDIN</a>
+          <span class="footer-link is-placeholder">INSTAGRAM (PLACEHOLDER)</span>
+          <span class="footer-link">OLD DAMIETTA, EGYPT</span>
+          <span class="footer-link">© 2026 SHROUK EMAD HAMDY DESIGN</span>
+          <button type="button" class="footer-link back-top-link" data-jump="home">BACK TO TOP ↑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09a CONTACT · ARABIC -->
+    <section class="z-scene" data-id="contact-ar" data-num="09" data-label="CONTACT" data-bg="navy">
+      <div class="scene-inner center-scene arabic-scene">
+        <div class="arabic-block" dir="rtl" lang="ar">
+          <h2 class="arabic-title">خلينا نشتغل مع بعض</h2>
+          <p class="arabic-lines">
+            للتواصل: الإيميل و LinkedIn.<br>
+            دمياط القديمة، مصر.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Built-In Portfolio Assistant -->
+  <div class="assistant-widget" id="assistant-widget">
+    <button type="button" class="assistant-fab" id="assistant-toggle" aria-expanded="false" aria-controls="assistant-panel">
+      <span class="assistant-spark" aria-hidden="true">✦</span>
+      <span>ASK ASSISTANT</span>
+    </button>
+
+    <div class="assistant-panel" id="assistant-panel" aria-hidden="true">
+      <div class="assistant-header">
+        <div>
+          <span class="mono-label assistant-badge">SHROUK'S ASSISTANT · مساعدة شروق</span>
+          <p class="assistant-sub">Quick answers about Shrouk, Engazny &amp; tutoring · إجابات سريعة عن شروق وإنجزني والتدريس</p>
+        </div>
+        <button type="button" class="assistant-close" id="assistant-close" aria-label="Close assistant">×</button>
+      </div>
+
+      <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+        <div class="msg-bot">
+          Hi! Ask me about Shrouk's Biotechnology studies, Engazny, IGCSE tutoring, or her volunteering &amp; projects.<br>
+          <span dir="rtl" lang="ar">أهلاً! اسألني عن دراسة شروق، أو إنجزني، أو التدريس، أو التطوع والمشاريع.</span>
+        </div>
+      </div>
+
+      <div class="assistant-chips">
+        <button type="button" class="chip-btn" data-q="Who is Shrouk?">Who is Shrouk? · مين شروق؟</button>
+        <button type="button" class="chip-btn" data-q="What is Engazny?">Engazny · إنجزني</button>
+        <button type="button" class="chip-btn" data-q="Tell me about tutoring">IGCSE Tutoring · التدريس</button>
+        <button type="button" class="chip-btn" data-q="How to contact?">Contact · تواصل</button>
+      </div>
+
+      <form class="assistant-form" id="assistant-form">
+        <input type="text" id="assistant-input" placeholder="Ask a question... · اسأل سؤال..." autocomplete="off" />
+        <button type="submit" aria-label="Send">→</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project Preview Modal -->
+  <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="project-modal-backdrop" id="modal-backdrop"></div>
+    <div class="project-modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project preview">CLOSE ×</button>
+      <span class="mono-label" id="modal-cat"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <p class="modal-desc-ar" id="modal-desc-ar" dir="rtl" lang="ar"></p>
+      <p class="mono-label modal-note">CASE STUDY LINK PLACEHOLDER — FULL WRITE-UP COMING SOON</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
